@@ -379,6 +379,11 @@
                    👉 Ver Planes de negocio por comunidad
                     </a>
                     </p>
+                    <p class="mt-2 text-sm">
+                    <a href="javascript:void(0)" onclick="openTableModal()" class="text-[#0a9396] hover:text-[#005f73] font-bold">
+                        👉 Ver Resumen Integral de Inversiones (A1:Q14)
+                    </a>
+                    </p>
                     </div>
                 
                 <div class="card p-6">
@@ -1056,7 +1061,28 @@
         const bounds = L.latLngBounds(todosLosPuntos);
         map.fitBounds(bounds, { padding: [50, 50] }); 
     }
+    function openTableModal() {
+    document.getElementById('tableModal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden'; 
+}
+
+function closeTableModal() {
+    document.getElementById('tableModal').classList.add('hidden');
+    document.body.style.overflow = 'auto'; 
+}
 </script>
+    <div id="tableModal" class="fixed inset-0 z-[9999] hidden bg-black bg-opacity-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-6xl max-h-[90vh] flex flex-col">
+        <div class="p-4 border-b flex justify-between items-center">
+            <h3 class="font-bold text-[#0a9396]">Resumen Integral de Inversiones</h3>
+            <button onclick="closeTableModal()" class="text-gray-500 hover:text-red-600 font-bold">CERRAR [X]</button>
+        </div>
+        <div class="flex-grow overflow-auto">
+            <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQCrSRM0GAID-7FTp0qllQSsaL6-7d0thZE8mxCrdXZua1e1tsW2nCv95vXazmn17m26jMEBUPJ7L4m/pubhtml?gid=1917453571&amp;single=true&amp;range=A1:Q14&amp;widget=false&amp;headers=false" 
+                    style="width:100%; height:600px; border:none;"></iframe>
+        </div>
+    </div>
+</div>
 </body>
 </html>
 
